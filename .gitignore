@@ -1,0 +1,35 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Frontend (Node / Vite / React)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Backend (Java / Maven / Spring Boot)
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.log
+
+# AI Microservice (Python / FastAPI)
+ai-service/__pycache__/
+ai-service/**/__pycache__/
+ai-service/.venv/
+ai-service/venv/
+*.py[cod]
+*$py.class
+ai-service/models/*.h5
+ai-service/models/*.keras
+!ai-service/models/tomato_mobilenetv2.keras
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+*.swp
+
+ai-service/dataset/*.zip

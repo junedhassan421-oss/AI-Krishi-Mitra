@@ -1,0 +1,35 @@
+
+server:
+  port: ${BACKEND_PORT:8080}
+
+spring:
+  application:
+    name: ai-krishi-mitra-backend
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/ai_krishi_mitra}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  ai-service:
+    url: ${AI_SERVICE_URL:http://127.0.0.1:8000}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+#    model: ${GEMINI_MODEL:gemini-2.5-flash}
+   #model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+    #model: ${GEMINI_MODEL:gemini-2.5-flash}
+    model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+logging:
+  level:
+    org.springframework.security: TRACE

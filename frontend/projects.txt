@@ -1,0 +1,176 @@
+PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra> pwd
+
+Path                                                    
+----                                                    
+C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra
+
+
+PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra> cd .\ai-service
+PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> -m venv .venv
+-m : The term '-m' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ -m venv .venv
++ ~~
+    + CategoryInfo          : ObjectNotFound: (-m:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> python -m venv .venv
+PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> .\.venv\Scripts\Activate.ps1
+(.venv) PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> python --version
+Python 3.11.9
+(.venv) PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> Get-Content requirements.txt
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+(.venv) PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> python -m pip install --upgrade pip
+Requirement already satisfied: pip in c:\users\junai\downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service\.venv\lib\site-packages (24.0)
+Collecting pip
+  Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 2.5 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 24.0
+    Uninstalling pip-24.0:
+      Successfully uninstalled pip-24.0
+Successfully installed pip-26.3
+(.venv) PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> pip install -r requirements.txt
+Collecting fastapi==0.115.6 (from -r requirements.txt (line 1))
+  Downloading fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn==0.34.0 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading uvicorn-0.34.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting pydantic==2.10.4 (from -r requirements.txt (line 3))
+  Downloading pydantic-2.10.4-py3-none-any.whl.metadata (29 kB)
+Collecting pydantic-settings==2.7.1 (from -r requirements.txt (line 4))
+  Downloading pydantic_settings-2.7.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting python-dotenv==1.0.1 (from -r requirements.txt (line 5))
+  Downloading python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r requirements.txt (line 1))
+  Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+Collecting typing-extensions>=4.8.0 (from fastapi==0.115.6->-r requirements.txt (line 1))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic==2.10.4->-r requirements.txt (line 3))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.27.2 (from pydantic==2.10.4->-r requirements.txt (line 3))
+  Downloading pydantic_core-2.27.2-cp311-cp311-win_amd64.whl.metadata (6.7 kB)
+Collecting click>=7.0 (from uvicorn==0.34.0->uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn==0.34.0->uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting colorama>=0.4 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting httptools>=0.6.3 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading httptools-0.9.0-cp311-cp311-win_amd64.whl.metadata (3.7 kB)
+Collecting pyyaml>=5.1 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading pyyaml-6.0.4-cp311-cp311-win_amd64.whl.metadata (2.4 kB)
+Collecting watchfiles>=0.13 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading watchfiles-1.3.0-cp310-abi3-win_amd64.whl.metadata (5.0 kB)
+Collecting websockets>=10.4 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+  Downloading websockets-17.4-cp311-cp311-win_amd64.whl.metadata (6.5 kB)
+Collecting anyio<5,>=3.4.0 (from starlette<0.42.0,>=0.40.0->fastapi==0.115.6->-r requirements.txt (line 1))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.42.0,>=0.40.0->fastapi==0.115.6->-r requirements.txt (line 1))
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Downloading fastapi-0.115.6-py3-none-any.whl (94 kB)
+Downloading pydantic-2.10.4-py3-none-any.whl (431 kB)
+Downloading uvicorn-0.34.0-py3-none-any.whl (62 kB)
+Downloading pydantic_settings-2.7.1-py3-none-any.whl (29 kB)
+Downloading python_dotenv-1.0.1-py3-none-any.whl (19 kB)
+Downloading pydantic_core-2.27.2-cp311-cp311-win_amd64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 3.8 MB/s  0:00:00
+Downloading starlette-0.41.3-py3-none-any.whl (73 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading httptools-0.9.0-cp311-cp311-win_amd64.whl (92 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading pyyaml-6.0.4-cp311-cp311-win_amd64.whl (161 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading watchfiles-1.3.0-cp310-abi3-win_amd64.whl (290 kB)
+Downloading websockets-17.4-cp311-cp311-win_amd64.whl (219 kB)
+Installing collected packages: websockets, typing-extensions, pyyaml, python-dotenv, idna, httptools, h11, colorama, click, annotated-types, uvicorn, pydantic-core, anyio, watchfiles, starlette, pydantic, pydantic-settings, fastapi
+Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 colorama-0.4.6 fastapi-0.115.6 h11-0.16.0 httptools-0.9.0 idna-3.20 pydantic-2.10.4 pydantic-core-2.27.2 pydantic-settings-2.7.1 python-dotenv-1.0.1 pyyaml-6.0.4 starlette-0.41.3 typing-extensions-4.16.0 uvicorn-0.34.0 watchfiles-1.3.0 websockets-17.4
+(.venv) PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> pip list
+Package           Version
+----------------- -------
+annotated-types   0.8.0
+anyio             4.16.0
+click             8.5.1
+colorama          0.4.6
+fastapi           0.115.6
+h11               0.16.0
+httptools         0.9.0
+idna              3.20
+pip               26.3
+pydantic          2.10.4
+pydantic_core     2.27.2
+pydantic-settings 2.7.1
+python-dotenv     1.0.1
+PyYAML            6.0.4
+setuptools        65.5.0
+starlette         0.41.3
+typing_extensions 4.16.0
+uvicorn           0.34.0
+watchfiles        1.3.0
+websockets        17.4
+(.venv) PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> Get-Content .\app\main.py
+from datetime import datetime, timezone
+from fastapi import FastAPI
+
+from app.config import settings
+from app.schemas import HealthResponse
+
+app = FastAPI(
+    title="AI Krishi Mitra - Crop Disease Vision Service",
+    description="Dedicated FastAPI microservice for CNN leaf disease inference.",
+    version=settings.service_version,
+)
+
+
+@app.get("/health", response_model=HealthResponse, tags=["Health"])
+def health_check() -> HealthResponse:
+    return HealthResponse(
+        status="UP",
+        service=settings.service_name,
+        version=settings.service_version,
+        model_loaded=False,
+        model_status="not_configured_phase_1",
+        timestamp=datetime.now(timezone.utc).isoformat(),
+    )
+(.venv) PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> Get-Content .\app\config.py
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    service_name: str = "ai-krishi-mitra-vision"
+    service_version: str = "0.1.0"
+    ai_service_host: str = "0.0.0.0"
+    ai_service_port: int = 8000
+    ai_confidence_threshold: float = 0.65
+
+    model_config = SettingsConfigDict(
+        env_file="../.env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+
+settings = Settings()
+(.venv) PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> 
+(.venv) PS C:\Users\junai\Downloads\ai-krishi-mitra\ai-krishi-mitra\ai-service> python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+INFO:     Will watch for changes in these directories: ['C:\\Users\\junai\\Downloads\\ai-krishi-mitra\\ai-krishi-mitra\\ai-service']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [20896] using WatchFiles
+INFO:     Started server process [5176]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:65405 - "GET /health?utm_source=chatgpt.com HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65405 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64998 - "GET /docs?utm_source=chatgpt.com HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64998 - "GET /openapi.json HTTP/1.1" 200 OK
