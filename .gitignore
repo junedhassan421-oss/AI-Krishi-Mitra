@@ -33,3 +33,6 @@ Thumbs.db
 *.swp
 
 ai-service/dataset/*.zip
+
+# TypeScript build cache
+*.tsbuildinfo
