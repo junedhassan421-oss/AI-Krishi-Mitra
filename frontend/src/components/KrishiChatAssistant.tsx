@@ -92,7 +92,8 @@ export default function KrishiChatAssistance() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/chat/message",
+        //"http://localhost:8080/api/chat/message",
+         "https://ai-krishi-mitra-3.onrender.com/api/chat/message",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
