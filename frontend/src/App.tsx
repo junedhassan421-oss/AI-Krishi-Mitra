@@ -2960,7 +2960,8 @@ import {
 import { Link, Routes, Route, useLocation } from "react-router-dom";
 import KrishiChatAssistance from "./components/KrishiChatAssistant";
 import DetectionHistory from "./components/DetectionHistory";
-
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
 
 type Language = "en" | "hi";
 
@@ -2970,8 +2971,15 @@ type PredictionResult = {
   confidence: number;
   status: string;
   recommendation: string;
-  top_predictions: {
+  /*top_predictions: {
     disease: string;
+    confidence: number;
+  }[];*/
+
+  top_predictions: {
+    disease?: string;
+    display_name?: string;
+    class_code?: string;
     confidence: number;
   }[];
 };
@@ -4113,7 +4121,7 @@ function CropScanPage() {
         body: formData,
       }
     );*/
-    const response = await fetch("http://localhost:8080/api/predict",{
+   /* const response = await fetch("http://localhost:8080/api/predict",{
            method: "POST",
             body: formData,
     });
@@ -4126,7 +4134,24 @@ function CropScanPage() {
 
       if (!data.predicted_disease) {
         throw new Error("Server response mein disease prediction nahi mila.");
-      }
+      }*/
+
+    const response = await fetch(`${API_BASE_URL}/api/predict`, {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.message || data.detail || data.error || "Prediction failed."
+      );
+    }
+
+    if (!data.predicted_disease) {
+      throw new Error("Server response mein disease prediction nahi mila.");
+    }    
 
       //setResult(data as PredictionResult);
         // Save successful prediction in Detection History
@@ -4332,7 +4357,7 @@ setResult(data as PredictionResult);
                 ?.name || result.predicted_disease.replace(/_/g, " ")}
             </p>
 
-            <div className="mt-4">
+            {/* <div className="mt-4">
               <div className="mb-2 flex justify-between text-sm">
                 <span>Model Confidence</span>
                 <span className="font-semibold">
@@ -4347,6 +4372,26 @@ setResult(data as PredictionResult);
                     width: `${Math.min(
                       100,
                       Math.max(0, Number(result.confidence))
+                    )}%`,
+                  }}
+                />
+              </div>
+            </div> */}
+            <div className="mt-4">
+              <div className="mb-2 flex justify-between text-sm">
+                <span>Model Confidence</span>
+                <span className="font-semibold">
+                  {(Number(result.confidence) * 100).toFixed(2)}%
+                </span>
+              </div>
+
+              <div className="h-3 overflow-hidden rounded-full bg-slate-200">
+                <div
+                  className="h-full rounded-full bg-green-600 transition-all"
+                  style={{
+                    width: `${Math.min(
+                      100,
+                      Math.max(0, Number(result.confidence) * 100)
                     )}%`,
                   }}
                 />
@@ -4376,7 +4421,7 @@ setResult(data as PredictionResult);
                 <h3 className="mb-3 font-semibold">Top 3 Predictions</h3>
 
                 <div className="space-y-3">
-                  {result.top_predictions.map((prediction, index) => (
+                  {/* {result.top_predictions.map((prediction, index) => (
                     <div
                       key={`${prediction.disease}-${index}`}
                       className="flex items-center justify-between gap-3 border-b border-slate-100 pb-2"
@@ -4392,7 +4437,35 @@ setResult(data as PredictionResult);
                         {Number(prediction.confidence).toFixed(2)}%
                       </span>
                     </div>
-                  ))}
+                  ))} */}
+                   {result.top_predictions.map((prediction, index) => {
+                      const diseaseName =
+                       prediction.display_name ??
+                       prediction.disease ??
+                       prediction.class_code ??
+                       "Unknown Disease";
+
+                      const diseaseKey = normalizeDiseaseKey(diseaseName);
+
+                      const confidence = Number(prediction.confidence);
+
+                      return (
+                       <div
+                         key={`${diseaseName}-${index}`}
+                         className="flex items-center justify-between gap-3 border-b border-slate-100 pb-2"
+                       >
+                         <span className="text-sm text-slate-700">
+                           {index + 1}.{" "}
+                           {DISEASE_GUIDES[diseaseKey]?.name ||
+                             diseaseName.replace(/_/g, " ")}
+                         </span>
+
+                         <span className="whitespace-nowrap text-sm font-semibold">
+                           {(confidence * 100).toFixed(2)}%
+                         </span>
+                       </div>
+                      );
+                    })}
                 </div>
               </div>
             )}
